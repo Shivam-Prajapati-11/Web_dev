@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=3, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+            background-color: rgb(24, 120, 205);
+            text-align: center;
+            color: rgb(3, 2, 2);
+            background-image: url('https://via.placeholder.com/800x600?text=CHARUSAT+Background');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: block; /* Always block for transition, hide with opacity/visibility */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: #fff;
+            margin: 10% auto;
+            padding: 30px 40px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+        }
+        .close {
+            color: #0056B3;
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #d00;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.899));
+        }
+
+        .logo img {
+            height: 100px;
+            width: 400px;
+            object-fit: contain;
+        }
+
+        nav.link_html {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .go a {
+            text-decoration: none;
+            color: #0056B3;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .go a:hover {
+            background-color: #cce0ff;
+            border-color: #0056B3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 86, 179, 0.2);
+        }
+
+        .main {
+            margin-top: 120px;
+        }
+
+        form {
+            display: grid;
+            height: fit-content;
+            gap: 10px;
+            width: 330px;
+            padding: 50px;
+            margin: auto;
+            border: 2px solid rgb(0, 0, 0);
+            background: rgba(255, 255, 255, 0.763);
+            border-radius: 8px;
+            overflow-y: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        h3 {
+            color: #0056B3;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 25px;
+        }
+
+        #l {
+            color: rgb(52, 66, 105);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 200px;
+            padding: 10px;
+            border: 1px solid #b2d8e5;
+            border-radius: 20px;
+            font-size: 1rem;
+            background: #f7fbfc;
+            transition: border 0.2s;
+        }
+
+        .gender {
+            text-align: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button {
+            background-color: lightgreen;
+            padding: 10px;
+            border-radius: 10px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056B3;
+            color: white;
+        }
+
+        #display {
+            display: grid;
+            height: fit-content;
+            gap: 10px;
+            width: 330px;
+            padding: 30px;
+            margin: 30px auto 0 auto;
+            border: 2px solid #0056B3;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 86, 179, 0.15);
+            color: #003366;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        #display:empty {
+            display: none;
+        }
+
+        .footer {
+            margin-top: auto;
+            background-color: rgba(0, 0, 0, 0.315);
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Modal HTML -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2>Welcome!</h2>
+            <p>Welcome to CHARUSAT Student Service! Register or login to access student features.</p>
+        </div>
+    </div>
+    <header class="header">
+        <div class="logo">
+            <img src="https://via.placeholder.com/400x100?text=CHARUSAT+Logo" alt="CHARUSAT Logo">
+        </div>
+        <nav class="link_html">
+            <div class="go"><a href="#">HOME</a></div>
+            <div class="go"><a href="#">ABOUT</a></div>
+            <div class="go"><a href="#">REGISTER</a></div>
+        </nav>
+    </header>
+    <main class="main">
+        <div><br></div>
+        <form id="registerForm">
+            <h3>Registration Form</h3>
+            <label id="l">
+                Full Name
+                <input type="text" id="name" placeholder="Enter full name">
+            </label>
+            <label id="l">
+                Email:
+                <input type="email" id="email" placeholder="Enter Your E-mail">
+            </label>
+            <label id="l">
+                Date of Birth:
+                <input type="date" id="dob" placeholder="dd-mm-yyyy">
+            </label>
+            <label id="l">
+                Set Username:
+                <input type="text" id="username" placeholder="Set Username">
+            </label>
+            <label id="l">
+                Set Password:
+                <input type="password" id="password" placeholder="Set Password">
+            </label>
+            <label id="l" class="gender">
+                Gender:
+                <input type="radio" name="gender" value="male" id="male">Male
+                <input type="radio" name="gender" value="female" id="female">Female
+            </label>
+            <div>
+                <button type="submit" id="submit">Register</button>
+            </div>
+        </form>
+        <div id="display"></div>
+        <div>
+            <button id="printBtn" style="display:none; margin-top:10px;">Print</button>
+        </div>
+        <div><br></div>
+    </main>
+    <footer class="footer">
+        <p>© CHARUSAT Student Service</p>
+    </footer>
+    <script>
+        // Show modal in the middle on page load
+        window.onload = function() {
+            var modal = document.getElementById('myModal');
+            modal.classList.add('show');
+            // Auto-close after 3.5 seconds (3500 ms)
+            setTimeout(function() {
+                modal.classList.remove('show');
+            }, 3500);
+        };
+        // Close modal on click
+        document.getElementById('closeModal').onclick = function() {
+            document.getElementById('myModal').classList.remove('show');
+        };
+        // Also close modal if user clicks outside modal content
+        window.onclick = function(event) {
+            var modal = document.getElementById('myModal');
+            if (event.target == modal) {
+                modal.classList.remove('show');
+            }
+        };
+
+        // Registration form validation and display
+        document.getElementById("registerForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            // Name validation
+            const name = document.getElementById("name").value.trim();
+            if (name === "") {
+                alert("Please enter your full name.");
+                return false;
+            }
+            if (!/[a-zA-Z]/.test(name)) {
+                alert("Name must be alphabetical.");
+                return false;
+            }
+            // Email validation
+            const email = document.getElementById("email").value.trim();
+            const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+            if (email === "") {
+                alert("Please enter your email.");
+                return false;
+            } else if (!emailPattern.test(email)) {
+                alert("Please enter a valid email address.");
+                return false;
+            }
+            // Date of Birth validation
+            const dob = document.getElementById("dob").value;
+            if (dob === "") {
+                alert("Please select your date of birth.");
+                return false;
+            } else {
+                const dobDate = new Date(dob);
+                const year = dobDate.getFullYear();
+                if (year >= 2010) {
+                    alert("Your age must be greater than 18.");
+                    return false;
+                }
+            }
+            // Username validation
+            const username = document.getElementById("username").value.trim();
+            if (username === "") {
+                alert("Please set a username.");
+                return false;
+            } else if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+                alert("Username can only contain letters, numbers, and underscores.");
+                return false;
+            }
+            // Password validation
+            const password = document.getElementById("password").value;
+            if (password === "") {
+                alert("Please set a password.");
+                return false;
+            } else if (password.length < 6) {
+                alert("Password must be at least 6 characters long.");
+                return false;
+            }
+            // Gender validation
+            const genderMale = document.getElementById("male").checked;
+            const genderFemale = document.getElementById("female").checked;
+            if (!genderMale && !genderFemale) {
+                alert("Please select your gender.");
+                return false;
+            }
+            // Gather input values
+            const gender = genderMale ? "Male" : "Female";
+            document.getElementById("display").innerHTML = `
+                <h3>Registration Details</h3>
+                <p>Name: ${name}</p>
+                <p>Email: ${email}</p>
+                <p>Date of Birth: ${dob}</p>
+                <p>Username: ${username}</p>
+                <p>Gender: ${gender}</p>`;
+            // Show the print button
+            document.getElementById("printBtn").style.display = "inline-block";
+            alert("Registration successful!");
+            return false;
+        });
+
+        // Print functionality
+        const printBtn = document.getElementById("printBtn");
+        if (printBtn) {
+            printBtn.addEventListener("click", function () {
+                const displayContent = document.getElementById("display").innerHTML;
+                const printWindow = window.open('', '', 'height=600,width=400');
+                printWindow.document.write('<html><head><title>Print Registration Details</title>');
+                printWindow.document.write('<style>body{font-family:Georgia,serif;padding:20px;}h3{color:#0056B3;}p{margin:8px 0;}</style>');
+                printWindow.document.write('</head><body >');
+                printWindow.document.write(displayContent);
+                printWindow.document.write('</body></html>');
+                printWindow.document.close();
+                printWindow.focus();
+                printWindow.print();
+                printWindow.close();
+            });
+        }
+    </script>
+</body>
+
+</html>

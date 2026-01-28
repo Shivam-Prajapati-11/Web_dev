@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>Interactive Portal UI</h1>
+
+    <div id="notification" class="popup">
+        This is a notification! <button onclick="hideNotification()">Dismiss</button>
+    </div>
+
+    <section>
+        <h2>FAQs</h2>
+        <div id="faq-container"></div>
+    </section>
+
+    <section id="slider-section">
+        <h2>Slider</h2>
+        <div id="slider">
+            <div class="slide active"> Welcome to Slide 1</div>
+            <div class="slide"> This is Slide 2</div>
+            <div class="slide"> You're viewing Slide 3</div>
+        </div>
+        <button onclick="nextSlide()">Next Slide</button>
+    </section>
+
+    <button class="theme-button" onclick="toggleTheme()"> Toggle
+        Theme</button>
+
+    <script>
+        const faqs = [
+            {
+                "question": "What is JavaScript?",
+                "answer": "JavaScript is a scripting language that enables interactive web pages."
+            },
+            {
+                "question": "What is DOM?",
+                "answer": "DOM stands for Document Object Model, which allows scripts to update content, structure, and styles."
+            },
+            {
+                "question": "What is an event listener?",
+                "answer": "An event listener waits for a specific user interaction, like clicks or key presses."
+            }
+        ];
+        const faqContainer = document.getElementById("faq-container");
+        faqs.forEach(faq => {
+            const card = document.createElement("div");
+            card.className = "faq-card";
+            card.innerHTML = ` 
+        <strong class="faq-question" 
+style="cursor:pointer;">${faq.question}</strong> 
+        <p class="faq-answer">${faq.answer}</p> 
+      `;
+            faqContainer.appendChild(card);
+
+              }); 
+ 
+    faqContainer.addEventListener("click", function (e) { 
+      if (e.target.classList.contains("faq-question")) { 
+        const answer = e.target.nextElementSibling; 
+        answer.style.display = answer.style.display === "block" ? "none" : 
+"block"; 
+      } 
+    }); 
+ 
+    function showNotification() { 
+      document.getElementById("notification").style.display = "block"; 
+    } 
+ 
+    function hideNotification() { 
+      document.getElementById("notification").style.display = "none"; 
+    } 
+ 
+    window.onload = () => { 
+      setTimeout(showNotification, 1000); 
+    }; 
+ 
+    let currentSlide = 0; 
+    const slides = document.querySelectorAll(".slide"); 
+ 
+    function nextSlide() { 
+      slides[currentSlide].classList.remove("active"); 
+      currentSlide = (currentSlide + 1) % slides.length; 
+      slides[currentSlide].classList.add("active"); 
+    } 
+    function toggleTheme() { 
+      document.body.classList.toggle("dark-theme"); 
+    } 
+  </script> 
+   <footer>Name : Prince Patel<br>Id : 24CE092</footer> 
+</body> 
+</html>
+</body >
+
+</html >

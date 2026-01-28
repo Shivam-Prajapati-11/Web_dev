@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simple FAQ Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(270deg, #e0eafc, #cfdef3);
+            background-size: 800% 800%;
+            animation: moveBackground 20s ease infinite;
+            color: #333;
+            transition: background 1s, color 0.5s;
+            margin-top: 60px;
+        }
+        .dark-mode {
+            background: linear-gradient(270deg, #232526, #414345);
+            color: #f0f0f0;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        #toggleTheme {
+            display: block;
+            margin: 0 auto 30px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .faq-item {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        .dark-mode .faq-item {
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        .question {
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #007BFF;
+        }
+        .dark-mode .question {
+            color: #66d9ef;
+        }
+        .answer {
+            display: none;
+            margin-top: 10px;
+            transition: opacity 0.5s;
+        }
+        .answer.show {
+            display: block;
+        }
+        .notification-bar {
+            background-color: #e1e1e1;
+            color: #000;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .notification-bar button {
+            background: none;
+            border: none;
+            color: #000;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .slider-container {
+            width: 80%;
+            max-width: 700px;
+            margin: 40px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+        .slide img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <div class="notification-bar" id="notificationBar">
+        <span>24CE098_Shivam Prajapati</span>
+        <button id="closeBar">&times;</button>
+    </div>
+    <h1>Frequently Asked Questions</h1>
+    <button id="toggleTheme">Toggle Theme</button>
+
+    <div class="faq-item">
+        <div class="question">1. What is your return policy?</div>
+        <div class="answer">You can return items within 30 days with a receipt.</div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question">2. How do I track my order?</div>
+        <div class="answer">You will receive a tracking link by email after ordering.</div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question">3. Do you ship internationally?</div>
+        <div class="answer">Yes, we ship to most countries worldwide.</div>
+    </div>
+
+    <h2 style="text-align:center">Image Slider</h2>
+    <div class="slider-container">
+        <div id="slider">
+            <div class="slide"><img src="Pic/to be continued - One piece.jpeg"/></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = document.querySelectorAll('.question');
+        questions.forEach(q => {
+            q.addEventListener('click', () => {
+                const answer = q.nextElementSibling;
+                answer.classList.toggle('show');
+            });
+        });
+        document.getElementById('toggleTheme').addEventListener('click', function () {
+            document.body.classList.toggle('dark-mode');
+        });
+        document.getElementById('closeBar').addEventListener('click', function () {
+            document.getElementById('notificationBar').style.display = 'none';
+        });
+        const slider = document.getElementById('slider');
+    </script>
+</body>
+
+</html>

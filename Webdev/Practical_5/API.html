@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Users Table</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        /* background: #f5f5f5; */
+        padding: 20px;
+        background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd);
+        background-size: 800% 800%;
+        animation: moveBackground 20s ease infinite;
+        color: #333;
+        transition: background 1s, color 0.5s;
+      }
+
+      @keyframes moveBackground {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      h2 {
+        margin: 20px 0;
+        color: #222;
+      }
+
+      button {
+        padding: 6px 12px;
+        margin: 3px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        opacity: 0.9;
+      }
+
+      button:nth-child(1) {
+        background-color: #007bff;
+        color: white;
+      }
+      button:nth-child(2) {
+        background-color: #dc3545;
+        color: white;
+      }
+      button:nth-child(3) {
+        background-color: #28a745;
+        color: white;
+      }
+
+      table {
+        margin: 20px auto;
+        border-collapse: collapse;
+        width: 80%;
+        background: white;
+        border: 1px solid #ddd;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: center;
+      }
+
+      thead {
+        background-color: #007bff;
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+
+      input[type="text"] {
+        width: 90%;
+        padding: 4px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <button onclick="submitstudent()">Gachar Gachar</button>
+    <!-- <button onclick="finalSubmit()">Final Submit</button> -->
+
+    <h2>Students</h2>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Login</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="studentBody"></tbody>
+    </table>
+
+    <script>
+      function submitstudent() {
+        fetch("https://randomuser.me/api/?results=10")
+          .then((response) => response.json())
+          .then((data) => {
+            const body = document.getElementById("studentBody");
+            body.innerHTML = "";
+
+            data.results.forEach((user) => {
+              let row = document.createElement("tr");
+              row.innerHTML = `
+                            <td>${user.name.first} ${user.name.last}</td>
+                            <td>${user.email}</td>
+                            <td>${user.login.username}</td>
+                            <td>
+                                <button onclick="editRow(this)">Edit</button>
+                                <button onclick="deleteRow(this)">Delete</button>
+                                <button onclick="alert('Name: ${user.name.first} ${user.name.last} Email: ${user.email} Login: ${user.login.username}')">Submit</button>
+                            </td>
+                            `;
+              body.appendChild(row);
+            });
+          });
+      }
+
+      function deleteRow(button) {
+        let row = button.parentElement.parentElement;
+        row.remove();
+      }
+
+      function editRow(button) {
+        let row = button.parentElement.parentElement;
+        let cells = row.querySelectorAll("td");
+
+        if (button.textContent === "Edit") {
+          for (let i = 0; i < cells.length - 1; i++) {
+            let text = cells[i].textContent;
+            cells[i].innerHTML = `<input type="text" value="${text}">`;
+          }
+          button.textContent = "Save";
+        } else {
+          for (let i = 0; i < cells.length - 1; i++) {
+            let input = cells[i].querySelector("input");
+            cells[i].textContent = input.value;
+          }
+          button.textContent = "Edit";
+        }
+      }
+    </script>
+  </body>
+</html>

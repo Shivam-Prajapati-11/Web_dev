@@ -1,0 +1,272 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: white;
+}
+
+.logo img {
+    height: 100px;
+    width: 400px;
+    object-fit: contain;
+}
+
+nav.link_html {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+}
+
+.go a {
+    text-decoration: none;
+    color: #0056B3;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.go a:hover {
+    background-color: #cce0ff;
+    border-color: #0056B3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 86, 179, 0.2);
+}
+
+.main {
+    margin-top: 100px;
+}
+
+.footer {
+    margin-top: auto;
+    margin-bottom: auto;
+    background-color: rgba(0, 0, 0, 0.315);
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+/* ------------------------------------------Index.css--------------------------------------------------------------------  */
+.index_body {
+    margin: 0;
+    padding: 0;
+    background-image: url('charusat1.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/*----------------Using Flexbox--------------------- */
+
+
+.content {
+    padding: 40px;
+    text-align: center;
+}
+
+h1 {
+    color: black;
+    font-size: 3rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(253, 253, 253, 0.7);
+}
+
+.welcome-box {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 600px;
+    border-radius: 10px;
+}
+
+.welcome-box h2 {
+    color: #0056B3;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.welcome-box p {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+@media only screen and (max-width: 749px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo img {
+        width: 100%;
+        height: auto;
+    }
+
+    nav.link_html {
+        flex-direction: column;
+    }
+}
+
+/* ------------------------------------------About.css--------------------------------------------------------------------  */
+
+.about_body {
+    margin: 0;
+    padding: 0;
+    background-image: url('gate.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.content {
+    padding: 40px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+.box {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 600px;
+    border-radius: 10px;
+}
+
+.box h2 {
+    color: #0056B3;
+    margin-bottom: 15px;
+}
+
+.box p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.footer_about {
+    background-color: rgba(0, 0, 0, 0.315);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 100px;
+}
+
+@media (max-width: 600px) {
+    .about_body {
+        background-size: cover;
+        background-position: center;
+        background-attachment: scroll;
+    }
+
+    .content {
+        padding: 20px 10px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .box {
+        padding: 20px;
+        margin: 10px;
+    }
+}
+
+/* ------------------------------------------register.css--------------------------------------------------------------------  */
+
+.register_body {
+    background-color: rgb(24, 120, 205);
+    text-align: center;
+    color: rgb(3, 2, 2);
+    align-items: center;
+    background-image: url('charusat2.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 0;
+    margin: 0;
+}
+
+form {
+    display: grid;
+    height: fit-content;
+    gap: 10px;
+    width: 350px;
+    padding: 20px;
+    margin: auto;
+    border: 2px solid rgb(0, 0, 0);
+    background: rgba(255, 255, 255, 0.547);
+    border-radius: 8px;
+    overflow-y: auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+form:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(19, 96, 212, 0.2);
+}
+
+form label {
+    text-align: center;
+    padding-right: 10px;
+    align-self: center;
+}
+
+.gender {
+    text-align: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.link_html {
+    text-align: center;
+    padding: 7px;
+    color: black;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-decoration: none;
+    margin: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(188, 188, 188);
+}
+
+.login {
+    color: aliceblue;
+}
+
+@keyframes mymove {
+    50% {
+        box-shadow: 10px 20px 30px darkblue;
+    }
+}
+
+@media screen and (min-width: 480px) {
+    button {
+        background-color: lightgreen;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    button:hover {
+        background-color: #0056B3;
+        color: white;
+    }
+}

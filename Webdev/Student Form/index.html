@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Magnagement System</title>
+
+    <!-- <style>
+        /* Page Style */
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* Heading */
+        h1 {
+            background: #0077b6;
+            color: white;
+            padding: 15px;
+            margin: 0 0 20px;
+            font-size: 2rem;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Inputs */
+        input {
+            padding: 8px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #0077b6;
+            box-shadow: 0 0 6px rgba(0, 119, 182, 0.3);
+        }
+
+        /* Button */
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #0077b6;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #023e8a;
+        }
+
+        /* Table */
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #0077b6;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #caf0f8;
+        }
+    </style> -->
+</head>
+
+<body>
+    <h2>Welcome</h2>
+
+    <form id="studentform">
+        Name: <input type="text" id="name"><br><br>
+        Age: <input type="number" id="age"><br><br>
+        Course: <input type="text" id="course"><br><br>
+        <button type="submit">Add Student</button><br>
+    </form>
+
+    <h2>Student List</h2>
+    <table id="studenttable" border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+
+    <script>
+        document.getElementById("studentform").addEventListener("submit", function (event) {
+            event.preventDefault();
+            let editIndex = -1;
+
+            const name = document.getElementById("name").value.trim();
+
+            if (name === "") {
+                alert("Please enter your full name.");
+                return false;
+            }
+
+            if (!/[a-zA-Z]/.test(name)) {
+                alert("Name is must alphabetical.");
+                return false;
+            }
+
+            const age = document.getElementById("age").value.trim();
+            if (age === "") {
+                alert("Please enter your age.");
+                return false;
+            }
+
+            const course = document.getElementById("course").value.trim();
+            if (course === "") {
+                alert("Please enter course.");
+                return false;
+            }
+
+            const table = document.getElementById("studenttable").getElementsByTagName("tbody")[0];
+            const newrow = table.insertRow();
+
+            const namecell = newrow.insertCell(0);
+            const agecell = newrow.insertCell(1);
+            const coursecell = newrow.insertCell(2);
+
+            const actioncell = newrow.insertCell(3);
+
+
+            namecell.textContent = name;
+            agecell.textContent = age;
+            coursecell.textContent = course;
+
+
+
+            const delbtn = document.createElement("button");
+            delbtn.textContent = "Remove";
+            delbtn.onclick = function () {
+                table.removeChild(newrow);
+            };
+            actioncell.appendChild(delbtn);
+
+
+
+            const editbtn = document.createElement("button");
+            editbtn.textContent = "Edit";
+            editbtn.style.marginLeft = "5px";
+            editbtn.onclick = function () {
+                document.getElementById("name").value = namecell.textContent;
+                document.getElementById("age").value = agecell.textContent;
+                document.getElementById("course").value = coursecell.textContent;
+                table.removeChild(newrow);
+            };
+            actioncell.appendChild(editbtn);
+
+
+            document.getElementById("name").value = "";
+            document.getElementById("age").value = "";
+            document.getElementById("course").value = "";
+        });
+
+
+    </script>
+
+</body>
+
+</html>

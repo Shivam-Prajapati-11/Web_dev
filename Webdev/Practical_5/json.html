@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events and Student Profiles</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd);
+      background-size: 800% 800%;
+      animation: moveBackground 20s ease infinite;
+      color: #333;
+      transition: background 1s, color 0.5s;
+    }
+    @keyframes moveBackground {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    h2 { color: #333; margin-bottom: 10px; }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 350px;
+      margin: 0 auto 20px auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    input[type="text"], input[type="date"] {
+      width: 90%;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      padding: 8px 15px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 6px;
+      background: #4c4eaf;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    table {
+      margin: 0 auto 30px auto;
+      border-collapse: collapse;
+      width: 80%;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    td button {
+      margin: 2px;
+    }
+    td button:nth-child(2) {
+      background: #2196f3;
+    }
+    td button:nth-child(2):hover {
+      background: #1976d2;
+    }
+  </style>
+</head>
+<body>
+  <h2>Event List</h2>
+  <form id="eventForm">
+    Event ID: <input type="text" id="eventId"><br>
+    Title: <input type="text" id="eventTitle"><br>
+    Date: <input type="date" id="eventDate"><br>
+    <button type="submit">Add Event</button>
+  </form>
+  <table id="eventTable">
+    <thead><tr><th>ID</th><th>Title</th><th>Date</th><th>Actions</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <h2>Student Profiles</h2>
+  <form id="studentForm">
+    Student ID: <input type="text" id="studentId"><br>
+    Name: <input type="text" id="studentName"><br>
+    Course: <input type="text" id="studentCourse"><br>
+    <button type="submit">Add Student</button>
+  </form>
+  <table id="studentTable">
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Course</th><th>Actions</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <h4>24CE098_Shivam Prajapati</h4>
+  <script>
+    const eventJSON = `[{"id": 1, "title": "Markup Mania", "date": "2025-09-22"},
+      {"id": 2, "title": "Vrund 25", "date": "2025-10-08"}]`;
+    const studentJSON = `[{"id": "24CE098", "name": "Shivam Prajapati", "course": "CE"},
+      {"id": "24CE099", "name": "Vijay Prajapati", "course": "CE"}]`;
+    const events = JSON.parse(eventJSON);
+    const students = JSON.parse(studentJSON);
+    const eventTable = document.querySelector("#eventTable tbody");
+    const studentTable = document.querySelector("#studentTable tbody");
+    function renderEvents() {
+      eventTable.innerHTML = "";
+      events.forEach((e, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${e.id}</td>
+          <td>${e.title}</td>
+          <td>${e.date}</td>
+          <td>
+            <button onclick="deleteEvent(${index})">Remove</button>
+            <button onclick="editEvent(${index})">Edit</button>
+          </td>`;
+        eventTable.appendChild(row);
+      });}
+    function renderStudents() {
+      studentTable.innerHTML = "";
+      students.forEach((s, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${s.id}</td>
+          <td>${s.name}</td>
+          <td>${s.course}</td>
+          <td>
+            <button onclick="deleteStudent(${index})">Remove</button>
+            <button onclick="editStudent(${index})">Edit</button>
+          </td>
+        `;
+        studentTable.appendChild(row);
+      });
+    }
+    document.getElementById("eventForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const id = document.getElementById("eventId").value.trim();
+      const title = document.getElementById("eventTitle").value.trim();
+      const date = document.getElementById("eventDate").value;
+      if (!id || !title || !date) {
+        alert("Please fill all event fields!");
+        return;
+      }
+      events.push({ id, title, date });
+      renderEvents();
+      document.getElementById("eventId").value = "";
+      document.getElementById("eventTitle").value = "";
+      document.getElementById("eventDate").value = "";
+    });
+    document.getElementById("studentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const id = document.getElementById("studentId").value.trim();
+      const name = document.getElementById("studentName").value.trim();
+      const course = document.getElementById("studentCourse").value.trim();
+      if (!id || !name || !course) {
+        alert("Please fill all student fields!");
+        return;
+      }
+      students.push({ id, name, course });
+      renderStudents();
+      document.getElementById("studentId").value = "";
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentCourse").value = "";
+    });
+    function deleteEvent(index) {
+      if (confirm("Delete this event?")) {
+        events.splice(index, 1);
+        renderEvents();
+      }}
+    function editEvent(index) {
+      const e = events[index];
+      document.getElementById("eventId").value = e.id;
+      document.getElementById("eventTitle").value = e.title;
+      document.getElementById("eventDate").value = e.date;
+      events.splice(index, 1);
+      renderEvents();
+    }
+    function deleteStudent(index) {
+      if (confirm("Delete this student?")) {
+        students.splice(index, 1);
+        renderStudents();
+      }}
+    function editStudent(index) {
+      const s = students[index];
+      document.getElementById("studentId").value = s.id;
+      document.getElementById("studentName").value = s.name;
+      document.getElementById("studentCourse").value = s.course;
+      students.splice(index, 1);
+      renderStudents();
+    }
+    renderEvents();
+    renderStudents();
+  </script>
+</body>
+</html>

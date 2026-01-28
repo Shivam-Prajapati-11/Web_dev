@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Login</title>
+</head>
+
+<body class="login_body">
+    <header class="header">
+        <div class="logo">
+            <img src="CSS/charusat.png" alt="CHARUSAT Logo" height="100" width="400">
+        </div>
+        <nav class="link_html">
+            <div class="go"><a href="#">HOME</a></div>
+            <div class="go"><a href="#">ABOUT</a></div>
+            <div class="go"><a href="#">LOGIN</a></div>
+            <div class="go"><a href="registration.html">REGISTER</a></div>
+        </nav>
+    </header>
+    <main class="main">
+        <div><br></div>
+        <form id="login_form" onsubmit="return check_input()">
+            <h3 style="text-align: center;">CHARUSAT PORTAL - Login</h3>
+            <h1>
+                <label id="l">
+                    Username:
+                    <input type="text" id="username" placeholder="Enter Username">
+                </label>
+                <div><br></div>
+                <label id="l">
+                    Password:
+                    <input type="password" id="password" placeholder="Enter Password">
+                </label>
+                <div><br></div>
+                <button type="submit">Login</button>
+                <div><br></div>
+                <!-- <div style="color: rgb(29, 27, 91);">
+                    Forgot Password?
+                </div> -->
+                </h3>
+            </h1>
+            </div>
+        </form>
+    </main>
+    <footer class="login_footer">
+        <p style="text-align: center;">© CHARUSAT Student Service</p>
+    </footer>
+
+    <script src="CSS/login.js"></script>
+</body>
+
+</html>

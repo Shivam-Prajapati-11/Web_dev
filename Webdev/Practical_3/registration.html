@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="CSS/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=3, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body class="register_body">
+    <header class="header">
+        <div class="logo">
+            <img src="CSS/charusat.png" alt="CHARUSAT Logo" height="100" width="400">
+        </div>
+        <nav class="link_html">
+            <div class="go"><a href="index.html">HOME</a></div>
+            <div class="go"><a href="about.html">ABOUT</a></div>
+            <div class="go"><a href="register.html">REGISTER</a></div>
+        </nav>
+    </header>
+    <main class="main">
+        <div><br></div>
+        <form onsubmit="return check_input();">
+
+            <h3>Registriation Form</h3>
+            <label id="l">
+                Full Name
+                <input type="text" id="name" placeholder="Enter full name">
+            </label>
+            <label id="l">
+                Email:
+                <input type="email" id="email" placeholder="Enter Your E-mail">
+            </label>
+            <label id="l">
+                Date of Birth:
+                <input type="date" id="dob" placeholder="dd-mm-yyyy">
+            </label>
+            <label id="l">
+                Set Username:
+                <input type="text" id="username" placeholder="Set Username">
+            </label>
+            <label id="l">
+                Set Password:
+                <input type="password" id="password" placeholder="Set Password">
+            </label>
+            <label id="l" class="gender">
+                Gender:
+                <input type="radio" name="gender" value="male" id="male">Male
+                <input type="radio" name="gender" value="female" id="female">Female
+            </label>
+            <div>
+                <button type="submit" id="submit">Register</button>
+            </div>
+            <div>
+                Already Have Account?
+                <big style="color: aliceblue;">
+                    <a href="login.html">Login</a>
+                </big>
+            </div>
+        </form>
+        <div id="display"></div>
+        <div><br></div>
+        <div><br></div>
+        <div><br></div>
+    </main>
+    <footer class="footer">
+        <h4>24CE098_Shivam Prajapati</h4>
+        <p>© CHARUSAT Student Service</p>
+    </footer>
+    <script src="CSS/register.js"></script>
+</html>

@@ -1,0 +1,180 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(rgba(255, 255, 255, 0.899));
+}
+.logo img {
+    height: 100px;
+    width: 400px;
+    object-fit: contain;
+}
+nav.link_html {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+}
+.go a {
+    text-decoration: none;
+    color: #0056B3;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+.go a:hover {
+    background-color: #cce0ff;
+    border-color: #0056B3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 86, 179, 0.2);
+}
+.footer {
+    margin-top: auto;
+    margin-bottom: auto;
+    background-color: rgba(0, 0, 0, 0.315);
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+.register_body {
+    background-color: rgb(24, 120, 205);
+    text-align: center;
+    color: rgb(3, 2, 2);
+    align-items: center;
+    background-image: url('charusat2.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 0;
+    margin: 0;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+textarea,
+select {
+    background: #0057b360;
+    width: 200px;
+    padding: 10px;
+    border: 1px solid #b2d8e5;
+    border-radius: 20px;
+    /* line-height: 10px; */
+    font-size: 1rem;
+    background: #f7fbfc;
+    transition: border 0.2s;
+    resize: row;
+
+}
+form {
+    display: grid;
+    height: fit-content;
+    gap: 10px;
+    width: 330px;
+    padding: 50px;
+    margin: auto;
+    border: 2px solid rgb(0, 0, 0);
+    background: rgba(255, 255, 255, 0.763);
+    border-radius: 8px;
+    overflow-y: auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+h3 {
+    color: #0056B3;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 25px;
+}
+.error {
+    text-align: center;
+    color: red;
+    font-size: 0.9em;
+    margin-top: 4px;
+    margin-bottom: 10px;
+}
+form:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(19, 96, 212, 0.2);
+}
+form label {
+    text-align: center;
+    padding-right: 10px;
+    align-self: center;
+}
+.gender {
+    text-align: center;
+    align-items: center;
+    gap: 10px;
+}
+.link_html {
+    text-align: center;
+    padding: 7px;
+    color: black;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-decoration: none;
+    margin: 10px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: rgb(188, 188, 188);
+}
+.login {
+    color: aliceblue;
+}
+#display {
+    display: grid;
+    height: fit-content;
+    gap: 10px;
+    width: 330px;
+    padding: 30px;
+    margin: 30px auto 0 auto;
+    border: 2px solid #0056B3;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 86, 179, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #003366;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+#display:empty {
+    display: none;
+}
+.login_body {
+    background-color: rgb(24, 120, 205);
+    text-align: center;
+    color: rgb(3, 2, 2);
+    align-items: center;
+    background-image: url('charusat2.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 0;
+    margin: 0;
+}
+#login_form {
+    display: grid;
+    height: fit-content;
+    width: 400px;
+    margin: auto;
+    border: 2px solid rgb(0, 0, 0);
+    background: rgba(255, 255, 255, 0.763);
+    border-radius: 8px;
+    overflow-y: auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.login_footer {
+    margin-top: 110px;
+    margin-bottom: auto;
+    background-color: rgba(0, 0, 0, 0.315);
+    color: white;
+    text-align: center;
+    padding: 10px;
+}

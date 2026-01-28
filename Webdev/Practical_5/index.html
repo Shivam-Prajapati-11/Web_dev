@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events and Student Profiles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Merriweather', serif, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1c2541 0%, #0b132b 100%);
+            color: #ede574;
+            min-height: 100vh
+        }
+
+        .panel {
+            background: rgba(21, 34, 56, .98);
+            border-radius: 18px;
+            box-shadow: 0 10px 32px 0 rgba(0, 0, 0, .16);
+            margin: 34px auto 20px;
+            padding: 26px 34px 14px 34px;
+            width: 94%;
+            max-width: 685px
+        }
+
+        h2 {
+            color: #ffe156;
+            letter-spacing: 2px;
+            margin-bottom: 16px
+        }
+
+        .form-row {
+            margin-bottom: 12px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-start;
+            flex-wrap: wrap
+        }
+
+        .form-row input {
+            border: none;
+            background: #274690;
+            color: #ffe156;
+            padding: 10px;
+            border-radius: 7px;
+            font-size: 1em
+        }
+
+        .form-row input:focus {
+            outline: 2px solid #ffe156
+        }
+
+        button {
+            padding: 8px 20px;
+            border-radius: 7px;
+            border: none;
+            font-size: 1em;
+            margin-left: 6px;
+            color: #fff;
+            background: linear-gradient(90deg, #fe346e 0%, #2e9cca 120%);
+            cursor: pointer;
+            transition: box-shadow .2s;
+            letter-spacing: 1px;
+            font-weight: 600
+        }
+
+        button:hover {
+            box-shadow: 0 1px 8px 0 #ffe15642;
+            transform: translateY(-1px);
+            color: #ffe156
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            background: #1b2132;
+            color: #ede574;
+            font-size: 1em;
+            border-radius: 8px;
+            overflow: hidden
+        }
+
+        th,
+        td {
+            padding: 11px 7px;
+            border-bottom: 1px solid #293040;
+            text-align: center
+        }
+
+        th {
+            background: #18213a;
+            color: #13c4a3;
+            font-weight: 700;
+            letter-spacing: 1px
+        }
+
+        tr:last-child td {
+            border-bottom: none
+        }
+
+        td button {
+            padding: 5px 17px;
+            border-radius: 6px;
+            border: none;
+            margin-right: 5px;
+            background: #ea7317;
+            color: #fff;
+            font-size: .97em
+        }
+
+        td button:last-child {
+            background: #00b4d8;
+            color: #13222b;
+            margin-right: 0
+        }
+
+        td button:hover {
+            opacity: .89
+        }
+
+        @media(max-width:700px) {
+            .panel {
+                padding: 13px 2vw;
+                max-width: 99%
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 6px
+            }
+
+            table,
+            th,
+            td {
+                font-size: .97em
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="panel">
+        <h2>Events List</h2>
+        <form id="eventform" autocomplete="off">
+
+            <div class="form-row">
+                <input type="text" id="eventTitle" placeholder="Event Title">
+                <input type="date" id="eventDate">
+                <button type="submit">Add Event</button>
+            </div>
+        </form>
+        <table id="eventList">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <div class="panel">
+        <h2>Student Profiles</h2>
+        <form id="studentform" autocomplete="off">
+            <div class="form-row">
+                <input type="text" id="name" placeholder="Name">
+                <input type="text" id="id" placeholder="ID">
+                <input type="text" id="course" placeholder="Course">
+                <button type="submit">Add Student</button>
+            </div>
+        </form>
+        <table id="studentList">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <script>
+        let events = [
+            { id: 1, title: "Kargil War", date: "2025-09-15" },
+            { id: 2, title: "AWS Roots", date: "2025-09-20" }
+        ];
+        const jsonText = `[
+    {"id":3,"title":"TEDx","date":"2025-10-01"},
+    {"id":4,"title":"ReactJS","date":"2025-10-05"}
+  ]`;
+        events = events.concat(JSON.parse(jsonText));
+        let students = [
+            { id: "24CE097", name: "Abhishek Pitroda", course: "Computer Engineering" },
+            { id: "24CE098", name: "Shivam Prajapati", course: "Computer Engineering" }
+        ];
+        function renderEvents() {
+            const tbody = document.querySelector('#eventList tbody');
+            tbody.innerHTML = '';
+            const searchBox = document.getElementById('eventSearch');
+            const search = searchBox ? searchBox.value.trim().toLowerCase() : '';
+            events.forEach((e, idx) => {
+                if (!search || e.title.toLowerCase().includes(search)) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `<td>${e.id}</td><td>${e.title}</td><td>${e.date}</td><td>
+           <button onclick="removeEvent(${idx})">Remove</button>
+           <button onclick="editEvent(${idx})">Edit</button>
+         </td>`;
+                    tbody.appendChild(row);
+                }
+            });
+        }
+        function renderStudents() {
+            const tbody = document.querySelector('#studentList tbody');
+            tbody.innerHTML = '';
+            const searchBox = document.getElementById('studentSearch');
+            const search = searchBox ? searchBox.value.trim().toLowerCase() : '';
+            students.forEach((s, idx) => {
+                if (!search || s.name.toLowerCase().includes(search) || s.id.toLowerCase().includes(search) || s.course.toLowerCase().includes(search)) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `<td>${s.id}</td><td>${s.name}</td><td>${s.course}</td><td>
+           <button onclick="removeStudent(${idx})">Remove</button>
+           <button onclick="editStudent(${idx})">Edit</button>
+         </td>`;
+                    tbody.appendChild(row);
+                }
+            });
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            const eventSearch = document.getElementById('eventSearch');
+            if (eventSearch) eventSearch.addEventListener('input', renderEvents);
+            const studentSearch = document.getElementById('studentSearch');
+            if (studentSearch) studentSearch.addEventListener('input', renderStudents);
+        });
+        window.removeEvent = function (idx) {
+            events.splice(idx, 1);
+            renderEvents();
+        }
+        window.editEvent = function (idx) {
+            const e = events[idx];
+            document.getElementById('eventTitle').value = e.title;
+            document.getElementById('eventDate').value = e.date;
+            events.splice(idx, 1);
+            renderEvents();
+        }
+        document.getElementById('eventform').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const title = document.getElementById('eventTitle').value.trim();
+            const date = document.getElementById('eventDate').value;
+            if (!title || !date) {
+                alert('Please enter event title and date.');
+                return;
+            }
+            const id = events.length ? events[events.length - 1].id + 1 : 1;
+            events.push({ id, title, date });
+            renderEvents();
+            this.reset();
+        });
+        window.removeStudent = function (idx) {
+            students.splice(idx, 1);
+            renderStudents();
+        }
+        window.editStudent = function (idx) {
+            const s = students[idx];
+            document.getElementById('id').value = s.id;
+            document.getElementById('name').value = s.name;
+            document.getElementById('course').value = s.course;
+            students.splice(idx, 1);
+            renderStudents();
+        }
+        document.getElementById('studentform').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const id = document.getElementById('id').value.trim();
+            const name = document.getElementById('name').value.trim();
+            const course = document.getElementById('course').value.trim();
+            if (!id || !name || !course) {
+                alert('Please fill all fields.');
+                return;
+            }
+            if (!/[a-zA-Z]/.test(name)) {
+                alert('Name must be alphabetical.');
+                return;
+            }
+            students.push({ id, name, course });
+            renderStudents();
+            this.reset();
+        });
+        renderEvents();
+        renderStudents();
+    </script>
+    <div class="student-info">
+        <p>NAME : Abhishek Pitroda <br>ID : 24CE097</p>
+    </div>
+</body>
+
+</html>

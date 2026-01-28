@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Matrix Calculator</title>
+  <style>
+    /* ====== Simple, clean CSS ====== */
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-2: #1e40af;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      text-align: center;
+      padding: 24px 16px 8px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 28px; }
+    header p { margin: 0; color: var(--muted); }
+
+    .container {
+      max-width: 1100px;
+      margin: 16px auto 40px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .section-title { margin: 0 0 12px; font-size: 18px; }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    label { font-size: 14px; color: var(--muted); }
+
+    input[type="number"] {
+      width: 72px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+    }
+    input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn.secondary {
+      background: #fff;
+      color: var(--accent);
+    }
+    .btn:hover { background: var(--accent-2); border-color: var(--accent-2); }
+    .btn.secondary:hover { background: #eef2ff; }
+
+    .matrix-wrap { overflow-x: auto; }
+
+    table.matrix { border-collapse: collapse; margin: 8px 0; }
+    table.matrix td {
+      border: 1px solid var(--border);
+      padding: 4px;
+    }
+    table.matrix input {
+      width: 70px;
+      text-align: center;
+      padding: 8px 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .ops {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+    }
+
+    .result {
+      margin-top: 16px;
+    }
+    .result h3 { margin: 0 0 8px; }
+    .result table td { padding: 8px 10px; border: 1px solid var(--border); }
+    .note { color: #ef4444; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Simple Matrix Calculator</h1>
+    <p>Add · Subtract · Multiply · Transpose — works for any rows × columns</p>
+  </header>
+
+  <div class="container">
+    <div class="card" style="margin-bottom:16px">
+      <div class="grid-2">
+        <div>
+          <h2 class="section-title">Matrix A Size</h2>
+          <div class="row">
+            <label>Rows</label>
+            <input type="number" id="rowsA" value="2" min="1" max="8" />
+            <label>Cols</label>
+            <input type="number" id="colsA" value="2" min="1" max="8" />
+          </div>
+        </div>
+        <div>
+          <h2 class="section-title">Matrix B Size</h2>
+          <div class="row">
+            <label>Rows</label>
+            <input type="number" id="rowsB" value="2" min="1" max="8" />
+            <label>Cols</label>
+            <input type="number" id="colsB" value="2" min="1" max="8" />
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="btn-generate">Generate Matrices</button>
+        <button class="btn secondary" id="btn-clear">Clear All</button>
+        <span class="note" id="rule-note"></span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card matrix-wrap">
+        <h2 class="section-title">Matrix A</h2>
+        <div id="matrixA"></div>
+      </div>
+      <div class="card matrix-wrap">
+        <h2 class="section-title">Matrix B</h2>
+        <div id="matrixB"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 class="section-title">Operations</h2>
+      <div class="ops">
+        <button class="btn" id="op-add">Add</button>
+        <button class="btn" id="op-sub">Subtract</button>
+        <button class="btn" id="op-mul">Multiply</button>
+        <button class="btn secondary" id="op-ta">Transpose A</button>
+        <button class="btn secondary" id="op-tb">Transpose B</button>
+      </div>
+      <div class="result">
+        <h3>Result</h3>
+        <div id="result"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== Helper: build matrix inputs ======
+    function buildMatrixInputs(rows, cols, prefix) {
+      let html = '<table class="matrix">';
+      for (let i = 0; i < rows; i++) {
+        html += '<tr>';
+        for (let j = 0; j < cols; j++) {
+          html += <td><input type="number" id="${prefix}${i}_${j}" value="0" /></td>;
+        }
+        html += '</tr>';
+      }
+      html += '</table>';
+      return html;
+    }
+
+    // ====== Read a matrix from inputs ======
+    function readMatrix(prefix, rows, cols) {
+      const M = Array.from({ length: rows }, () => Array(cols).fill(0));
+      for (let i = 0; i < rows; i++) {
+        for (let j = 0; j < cols; j++) {
+          const el = document.getElementById(${prefix}${i}_${j});
+          M[i][j] = Number(el?.value || 0);
+        }
+      }
+      return M;
+    }
+
+    // ====== Render matrix to HTML table ======
+    function renderMatrix(M) {
+      if (!M || !M.length) return '<em>No data</em>';
+      let html = '<table class="matrix">';
+      for (const row of M) {
+        html += '<tr>' + row.map(v => <td>${Number.isFinite(v) ? v : ''}</td>).join('') + '</tr>';
+      }
+      html += '</table>';
+      return html;
+    }
+
+    // ====== Operations ======
+    function add(A, B) {
+      const r = A.length, c = A[0].length;
+      const R = Array.from({ length: r }, () => Array(c).fill(0));
+      for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) R[i][j] = A[i][j] + B[i][j];
+      return R;
+    }
+    function sub(A, B) {
+      const r = A.length, c = A[0].length;
+      const R = Array.from({ length: r }, () => Array(c).fill(0));
+      for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) R[i][j] = A[i][j] - B[i][j];
+      return R;
+    }
+    function mul(A, B) {
+      const rA = A.length, cA = A[0].length, rB = B.length, cB = B[0].length;
+      const R = Array.from({ length: rA }, () => Array(cB).fill(0));
+      for (let i = 0; i < rA; i++) {
+        for (let j = 0; j < cB; j++) {
+          let sum = 0;
+          for (let k = 0; k < cA; k++) sum += A[i][k] * B[k][j];
+          R[i][j] = sum;
+        }
+      }
+      return R;
+    }
+    function transpose(M) {
+      const r = M.length, c = M[0].length;
+      const R = Array.from({ length: c }, () => Array(r).fill(0));
+      for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) R[j][i] = M[i][j];
+      return R;
+    }
+
+    // ====== DOM elements ======
+    const rowsA = document.getElementById('rowsA');
+    const colsA = document.getElementById('colsA');
+    const rowsB = document.getElementById('rowsB');
+    const colsB = document.getElementById('colsB');
+    const matrixA = document.getElementById('matrixA');
+    const matrixB = document.getElementById('matrixB');
+    const resultDiv = document.getElementById('result');
+    const ruleNote = document.getElementById('rule-note');
+
+    function updateRuleNote() {
+      const rA = +rowsA.value, cA = +colsA.value, rB = +rowsB.value, cB = +colsB.value;
+      const addOK = rA === rB && cA === cB;
+      const mulOK = cA === rB;
+      ruleNote.textContent = Add/Sub: ${addOK ? 'OK' : 'need same size'} · Multiply: ${mulOK ? 'OK' : 'A cols = B rows'};
+    }
+
+    function generate() {
+      const rA = Math.max(1, Math.min(8, +rowsA.value || 1));
+      const cA = Math.max(1, Math.min(8, +colsA.value || 1));
+      const rB = Math.max(1, Math.min(8, +rowsB.value || 1));
+      const cB = Math.max(1, Math.min(8, +colsB.value || 1));
+      rowsA.value = rA; colsA.value = cA; rowsB.value = rB; colsB.value = cB;
+      matrixA.innerHTML = buildMatrixInputs(rA, cA, 'a_');
+      matrixB.innerHTML = buildMatrixInputs(rB, cB, 'b_');
+      resultDiv.innerHTML = '';
+      updateRuleNote();
+    }
+
+    // Buttons
+    document.getElementById('btn-generate').addEventListener('click', generate);
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      matrixA.innerHTML = '';
+      matrixB.innerHTML = '';
+      resultDiv.innerHTML = '';
+      ruleNote.textContent = '';
+    });
+
+    document.getElementById('op-add').addEventListener('click', () => {
+      const rA = +rowsA.value, cA = +colsA.value, rB = +rowsB.value, cB = +colsB.value;
+      if (rA !== rB || cA !== cB) { resultDiv.innerHTML = '<span class="note">Sizes must match for addition.</span>'; return; }
+      const A = readMatrix('a_', rA, cA), B = readMatrix('b_', rB, cB);
+      resultDiv.innerHTML = renderMatrix(add(A, B));
+    });
+
+    document.getElementById('op-sub').addEventListener('click', () => {
+      const rA = +rowsA.value, cA = +colsA.value, rB = +rowsB.value, cB = +colsB.value;
+      if (rA !== rB || cA !== cB) { resultDiv.innerHTML = '<span class="note">Sizes must match for subtraction.</span>'; return; }
+      const A = readMatrix('a_', rA, cA), B = readMatrix('b_', rB, cB);
+      resultDiv.innerHTML = renderMatrix(sub(A, B));
+    });
+
+    document.getElementById('op-mul').addEventListener('click', () => {
+      const rA = +rowsA.value, cA = +colsA.value, rB = +rowsB.value, cB = +colsB.value;
+      if (cA !== rB) { resultDiv.innerHTML = '<span class="note">For multiplication: columns of A must equal rows of B.</span>'; return; }
+      const A = readMatrix('a_', rA, cA), B = readMatrix('b_', rB, cB);
+      resultDiv.innerHTML = renderMatrix(mul(A, B));
+    });
+
+    document.getElementById('op-ta').addEventListener('click', () => {
+      const rA = +rowsA.value, cA = +colsA.value;
+      const A = readMatrix('a_', rA, cA);
+      resultDiv.innerHTML = renderMatrix(transpose(A));
+    });
+
+    document.getElementById('op-tb').addEventListener('click', () => {
+      const rB = +rowsB.value, cB = +colsB.value;
+      const B = readMatrix('b_', rB, cB);
+      resultDiv.innerHTML = renderMatrix(transpose(B));
+    });
+
+    // Live hint updates
+    rowsA.addEventListener('input', updateRuleNote);
+    colsA.addEventListener('input', updateRuleNote);
+    rowsB.addEventListener('input', updateRuleNote);
+    colsB.addEventListener('input', updateRuleNote);
+
+    // Initial UI
+    generate();
+  </script>
+</body>
+</html>
